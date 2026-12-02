@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dmytro Tarasiuk Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site for an AI engineer, confident and precise
+   IDEA a transit line map: a question travels a RAG route, station by station, to a cited answer
+   PICTURE the route drawn large in the first screen, a token riding from Documents to Answer
+   COLOUR deep green ground for the first screen, lime-white line, coral for the answer and calls to action; white below
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT laptop: title and route stacked, route full width; phone: title, vertical route, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1513);--ink:light-dark(#0e1f1b,#e8f1ec);--mute:light-dark(#4c5f59,#a3b8b0);--line:light-dark(#d7e2dd,#22332e);--card:light-dark(#f3f7f5,#12201c);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--deep:light-dark(#00463c,#7fd1b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:12px max(5vw,16px);border-bottom:1px solid #0d5a4d}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+nav b{font-family:"Inter Tight";font-size:18px;margin-right:auto}
+nav .links{display:flex;gap:8px 22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:8px 0}
+nav a:hover{opacity:1}
+nav .cta{background:var(--coral);color:#1b0b07;opacity:1;padding:8px 16px;border-radius:999px;font-weight:600}
+.hero{background:var(--green);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02}
+.hero h1 span{display:block;font-size:clamp(20px,2.4vw,28px);color:var(--lime);margin-top:14px;letter-spacing:-.01em;font-weight:600}
+.hero p{color:#cfe6de;font-size:17px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--lime)}
+.btn.p{background:var(--coral);border-color:var(--coral);color:#1b0b07}
+.btn:focus-visible,nav a:focus-visible,.link:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#1b6a5b;border:1px solid #1b6a5b;border-radius:14px;overflow:hidden}
+.facts div{background:var(--green);padding:16px 18px}
+.facts strong{display:block;font:700 clamp(26px,3vw,34px)/1 "Inter Tight";color:var(--lime)}
+.facts small{font-size:13px;color:#cfe6de}
+.fig{position:relative;height:300px;margin-top:40px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Inter,sans-serif;paint-order:stroke;stroke:var(--green);stroke-width:5px}
+.caption{font-size:14px;color:#a9cfc3;padding:10px 0 28px;max-width:70ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mute)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--green);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:32px}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;aspect-ratio:4/3}
+.shot svg{width:100%;height:100%;display:block}
+ul.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.link{color:var(--deep);font-weight:600;text-underline-offset:3px}
+.tl{margin-top:32px;border-left:3px solid var(--deep);padding-left:28px;display:grid;gap:36px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-38px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--deep)}
+.job:first-child::before{border-color:var(--coral)}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.job .when{color:var(--mute);font-size:14px;white-space:nowrap}
+.job .role{color:var(--mute);margin:2px 0 6px;font-weight:500}
+.job ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.skills h3{font-size:17px;margin-bottom:4px}
+.alt{background:var(--card)}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.creds .card{background:var(--bg)}
+.lang{display:grid;gap:10px;margin-top:10px}
+.lang div{display:grid;grid-template-columns:7em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
+.lang i{display:block;height:8px;border-radius:9px;background:var(--line)}
+.lang i b{display:block;height:100%;border-radius:9px;background:var(--deep)}
+.lang em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap;text-align:right}
+footer{background:var(--green);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+footer h2{color:#fff}
+footer p{color:#cfe6de}
+.contact{display:grid;gap:12px}
+.contact a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 20px;border:1.5px solid #2c7a6a;border-radius:14px;text-decoration:none;overflow-wrap:anywhere}
+.contact a:hover{border-color:var(--lime)}
+.contact span{color:var(--lime);font-size:14px;white-space:nowrap}
+.copy{margin-top:40px;padding-top:18px;border-top:1px solid #1b6a5b;font-size:13px;color:#a9cfc3}
+@media(max-width:900px){.grid3,.skills,.creds{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .top,.proj,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid3,.skills,.creds{grid-template-columns:minmax(0,1fr)}.fig{height:520px}nav .links{display:none}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts div{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Dmytro Tarasiuk</b><span class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a></span><a class="cta" href="#contact">Contact</a></div></nav>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>AI features that answer from your own data<span>Dmytro Tarasiuk · Senior full-stack &amp; AI engineer</span></h1>
+   </div>
+   <div>
+    <p>I build RAG assistants, LLM integrations and the full-stack product around them. Grounded answers with sources, clean code you own, and steady communication from Ukraine, with working hours that overlap US mornings and the full EU day.</p>
+    <div class="btns"><a class="btn p" href="#contact">Start a project</a><a class="btn" href="#work">See my work</a></div>
+   </div>
+  </div>
+  <div class="facts" style="margin-top:36px">
+   <div><strong>5+ yrs</strong><small>building web products</small></div>
+   <div><strong>~40%</strong><small>less time searching docs</small></div>
+   <div><strong>US &amp; EU</strong><small>clients, with shared working hours</small></div>
+  </div>
+  <div class="fig" id="route" role="img" aria-label="How a RAG assistant works: documents are ingested, chunked, embedded, retrieved, and answered with a cited source"><svg id="rs"></svg></div>
+  <p class="caption">How the assistants I build work: every answer is assembled from your documents and links back to the page it came from.</p>
+ </div>
+</header>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <h2>What I can build for you</h2>
+  <p class="lead">From a single AI feature in an existing app to a full product, delivered with tests, documentation and a deployment you can run.</p>
+  <div class="grid3" id="svc"></div>
+ </div>
+</section>
+
+<section class="band alt" id="work">
+ <div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lead">Built and deployed end to end. The code is public on GitHub and the app is live.</p>
+  <div class="proj">
+   <div class="shot" aria-hidden="true"><svg viewBox="0 0 400 300" id="dr"></svg></div>
+   <div>
+    <h3 style="font-size:26px">Data Room</h3>
+    <p class="lead" style="margin-top:8px">A virtual data room for due-diligence workflows: nested folders, file previews, drag-and-drop uploads and secure sharing.</p>
+    <ul class="ticks">
+     <li>Revocable public or email-restricted sharing links, with multi-format previews</li>
+     <li>Server-side authorization across room, folder and file scopes; JWT sessions in httpOnly cookies</li>
+     <li>Indexed PostgreSQL model with denormalized subtree counters for constant-time folder totals</li>
+     <li>Conflict-safe file operations on S3-compatible storage</li>
+    </ul>
+    <div class="tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Prisma</span><span>S3</span></div>
+    <div class="btns"><a class="btn p" href="https://data-room-api-azure.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="btn" style="border-color:var(--deep);color:var(--deep)" href="https://github.com/DmytroTarasiuk/data-room" target="_blank" rel="noopener">Source on GitHub</a></div>
+   </div>
+  </div>
+  <div class="proj" style="margin-top:56px">
+   <div>
+    <h3 style="font-size:26px">Internal knowledge assistant</h3>
+    <p class="lead" style="margin-top:8px">At Acclaim Consulting I built RAG-based assistants that let the team ask questions of internal documentation and get the relevant project knowledge back.</p>
+    <ul class="ticks">
+     <li>Python, LLM APIs, embeddings and vector search</li>
+     <li>Semantic retrieval connected to internal documentation workflows</li>
+     <li>Cut documentation search time by about 40%</li>
+    </ul>
+    <div class="tags"><span>Python</span><span>RAG</span><span>LLM APIs</span><span>Embeddings</span><span>Vector search</span></div>
+   </div>
+   <div class="card" style="padding:28px">
+    <p style="font-size:14px;color:var(--mute)">Time spent finding answers in documentation</p>
+    <div style="display:grid;gap:14px;margin-top:18px">
+     <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Before</span><span>100%</span></div><div style="height:22px;border-radius:6px;background:var(--line);margin-top:6px"></div></div>
+     <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>With the assistant</span><strong style="color:var(--coral)">≈60%</strong></div><div style="height:22px;border-radius:6px;background:var(--coral);width:60%;margin-top:6px"></div></div>
+    </div>
+    <p style="font-size:13px;color:var(--mute);margin-top:16px">Approximate reduction, measured internally.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="experience">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <p class="lead">Production software for healthcare, insurance and data-heavy systems, in remote and on-site teams.</p>
+  <div class="tl" id="jobs"></div>
+ </div>
+</section>
+
+<section class="band alt" id="skills">
+ <div class="wrap">
+  <h2>Skills</h2>
+  <p class="lead">The tools I use day to day, front to back.</p>
+  <div class="skills" id="sk"></div>
+ </div>
+</section>
+
+<section class="band" id="credentials">
+ <div class="wrap">
+  <h2>Education and credentials</h2>
+  <div class="creds">
+   <div class="card"><h3>Agentic RAG Architecture</h3><p>Professional certificate, Robot Dreams · Jul–Sep 2026</p><p style="margin-top:12px"><a class="link" href="https://lms.robotdreams.cc/certificate/f37d0bc6039e9c21486eb447e5777fee" target="_blank" rel="noopener">View credential</a></p></div>
+   <div class="card"><h3>BEng, Computer Science</h3><p>University of Economics and Innovation, Lublin, Poland · 2017–2021</p></div>
+   <div class="card"><h3>Languages</h3><div class="lang" id="lang"></div></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Have something to build or automate?</h2>
+   <p style="font-size:17px;max-width:48ch">Send a short description of the problem. I'll reply with a practical approach, a rough plan and an estimate. I work with clients in the US and Europe, with regular calls during US Eastern and Central morning hours.</p>
+  </div>
+  <div class="contact">
+   <a href="mailto:dmytro.tarasiuk1899@gmail.com">dmytro.tarasiuk1899@gmail.com<span>Email</span></a>
+   <a href="https://github.com/DmytroTarasiuk" target="_blank" rel="noopener">github.com/DmytroTarasiuk<span>GitHub</span></a>
+  </div>
+ </div>
+ <div class="wrap copy">© 2026 Dmytro Tarasiuk · Based in Ukraine, working remotely with clients in the US, Europe and worldwide</div>
+</footer>
+
+<script>
+{
+const svc=[
+ ["RAG assistants & chatbots","Assistants that answer from your documents, cite the source and say \"I don't know\" instead of guessing.","M4 6h16v10H8l-4 4z"],
+ ["LLM integrations","OpenAI, Claude and other models inside your web app, CRM or internal tools, with costs and latency under control.","M8 4v6M16 4v6M5 10h14v3a7 7 0 0 1-14 0zM12 20v-1"],
+ ["AI workflows & automation","Document and PDF extraction, report and email generation, data enrichment, API and webhook automations.","M4 7h10M4 17h6M14 4l3 3-3 3M10 14l3 3-3 3M17 7h3v10h-7"],
+ ["Full-stack products","React and Next.js frontends with Node.js or Python (FastAPI) backends, built as one product.","M3 5h18v11H3zM8 20h8M12 16v4"],
+ ["Data-heavy interfaces","Multi-step forms with live validation, auto-filled fields, and fast tables with sorting and filtering.","M4 5h16M4 10h16M4 15h10M4 20h6"],
+ ["Cloud & delivery","Docker, Kubernetes, Traefik and AWS, with tests and CI so releases stay boring.","M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 17 18z"]];
+document.getElementById('svc').innerHTML=svc.map(s=>`<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e6f5c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${s[2]}"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const jobs=[
+ ["Acclaim Consulting Inc.","Senior Full-Stack Developer · Remote","Jan 2025 – Dec 2026",["Built RAG-based internal knowledge assistants with Python, LLM APIs, embeddings and vector search, reducing documentation search time by about 40%.","Integrated LLM capabilities with internal documentation and semantic retrieval workflows.","Delivered multi-step forms with real-time server-side validation, automatic field population and dynamic behavior.","Built interactive data views for medical professionals with sorting, filtering and advanced data processing.","Designed a containerized microservices monorepo with Docker and Traefik, centralizing routing and simplifying deployment."]],
+ ["Webellian","Full-Stack Developer · Warsaw, Poland","Jun 2024 – Dec 2024",["Built full-stack features for a travel insurance booking app that adjusted coverage by destination and trip length.","Developed responsive, accessible React interfaces and reusable components.","Extended Strapi plugins and CMS configuration for multiple regions and insurance products.","Refactored SQL queries to speed up booking and policy retrieval."]],
+ ["Intive","Junior Software Engineer · Lublin, Poland","May 2022 – May 2024",["Developed full-stack features with React, Node.js, Express, GraphQL and AWS.","Built asynchronous data flows with Kafka and Elasticsearch.","Improved reliability with unit, integration, contract and end-to-end tests in Jest and Cypress.","Reviewed code, fixed production defects and documented technical decisions."]]];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><header><h3>${j[0]}</h3><span class="when">${j[2]}</span></header><p class="role">${j[1]}</p><ul>${j[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const sk=[["AI and data","RAG, LangGraph, LangChain, LLM APIs, embeddings, vector search, PostgreSQL, Prisma, Elasticsearch, Kafka"],["Frontend","React, Next.js, Angular, Redux, Zustand, Tailwind CSS, MUI, Storybook"],["Backend and APIs","Node.js, NestJS, Express, FastAPI, Django, GraphQL, Strapi"],["Languages","TypeScript, JavaScript, Python, SQL"],["Cloud and delivery","AWS, Docker, Kubernetes, Traefik, Jenkins, Git"],["Testing","Jest, Cypress; unit, integration, contract and end-to-end testing"]];
+document.getElementById('sk').innerHTML=sk.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="tags">${s[1].split(', ').map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+
+const lang=[["Ukrainian","Native",100],["Polish","C1",85],["English","B2–C1",78]];
+document.getElementById('lang').innerHTML=lang.map(l=>`<div><span>${l[0]}</span><i><b style="width:${l[2]}%"></b></i><em>${l[1]}</em></div>`).join('');
+
+/* Data Room illustration */
+const dr=document.getElementById('dr');
+const rows=[["Due diligence",3,"#00463c"],["Financials",2,"#00463c"],["Q3 report.pdf",0,"#ff6f59"],["Contracts",1,"#00463c"],["Legal memo.docx",0,"#ff6f59"],["Shared links",2,"#00463c"]];
+dr.innerHTML=`<rect x="0" y="0" width="400" height="300" rx="10" fill="var(--bg)" stroke="var(--line)"/><rect x="0" y="0" width="400" height="34" rx="10" fill="#00463c"/><circle cx="18" cy="17" r="5" fill="#ff6f59"/><circle cx="34" cy="17" r="5" fill="#e6f5c8"/><text x="56" y="22" font-size="13" fill="#fff" font-family="Inter">Data Room</text>`+
+rows.map((r,i)=>{const y=56+i*36,x=20+(i==1||i==3?16:0)+(r[1]==0?32:0);return `<rect x="${x}" y="${y}" width="${r[1]?18:14}" height="${r[1]?14:18}" rx="3" fill="${r[2]}"/><text x="${x+28}" y="${y+13}" font-size="13" fill="var(--ink)" font-family="Inter">${r[0]}</text>`+(r[1]?`<text x="380" y="${y+13}" font-size="12" text-anchor="end" fill="var(--mute)" font-family="Inter">${r[1]*4+3} files</text>`:'')}).join('')+
+`<rect x="236" y="230" width="148" height="52" rx="10" fill="#e6f5c8" stroke="#00463c"/><text x="250" y="252" font-size="12" fill="#00463c" font-family="Inter" font-weight="600">Share link</text><text x="250" y="270" font-size="11" fill="#00463c" font-family="Inter">Email-restricted · Revoke</text>`;
+
+/* RAG route map */
+const box=document.getElementById('route'),s=document.getElementById('rs');
+const st=[["Your documents","PDFs, docs, wikis"],["Chunk","split by page & section"],["Embed","turn text into vectors"],["Retrieve","find the best passages"],["Answer + cite","grounded, with sources"]];
+let pts=[],tok=null,t0=performance.now(),raf=0;
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight;const v=W<520;pts=st.map((_,i)=>v?[34,40+i*(H-80)/(st.length-1)]:[60+i*(W-120)/(st.length-1),H*0.42]);
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+ let g=`<path d="${d}" stroke="#0d5a4d" stroke-width="22" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#e6f5c8" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+ g+=pts.map((p,i)=>{const last=i==st.length-1,r=last?17:13;const lx=v?p[0]+34:p[0],ly=v?p[1]-4:p[1]+50,an=v?'start':'middle';
+  return `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${last?'#ff6f59':'#00463c'}" stroke="${last?'#ffd8cf':'#e6f5c8'}" stroke-width="5"/>`+
+  `<text x="${lx}" y="${ly}" text-anchor="${an}" font-size="${W<760&&!v?14:17}" font-weight="600" fill="#fff">${st[i][0]}</text>`+
+  `<text x="${lx}" y="${ly+22}" text-anchor="${an}" font-size="${W<760&&!v?13:14}" fill="#a9cfc3">${W<640&&!v?'':st[i][1]}</text>`}).join('');
+ const a=pts[pts.length-1];
+ if(!v)g+=`<g transform="translate(${Math.min(a[0]-150,W-310)},${a[1]-112})"><rect width="${300}" height="62" rx="12" fill="#fff"/><text x="16" y="26" font-size="14" fill="#0e1f1b" style="stroke:none">"Refunds take 5 business days."</text><text x="16" y="47" font-size="13" fill="#c2412d" style="stroke:none" font-weight="600">Source: policy.pdf, page 4</text></g>`;
+ g+=`<circle id="tok" r="8" fill="#ff6f59" stroke="#fff" stroke-width="3"/>`;
+ s.innerHTML=g;tok=s.querySelector('#tok');place(1)};
+const place=f=>{if(!tok||pts.length<2)return;const n=pts.length-1,x=f*n,i=Math.min(Math.floor(x),n-1),k=x-i;tok.setAttribute('cx',pts[i][0]+(pts[i+1][0]-pts[i][0])*k);tok.setAttribute('cy',pts[i][1]+(pts[i+1][1]-pts[i][1])*k)};
+const ro=new ResizeObserver(draw);ro.observe(box);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loop=now=>{const c=((now-t0)/6000)%1.25;place(Math.min(c,1));raf=requestAnimationFrame(loop)};
+if(!still)raf=requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
